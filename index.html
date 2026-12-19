@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taani Ji ke liye Top Secret 🚨</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--pink:#ff4d8d;--rose:#ff8fb7;--gold:#ffd7a8;--text:#fff0f6;--green:#3dff9a}
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{font-family:'Poppins',system-ui,sans-serif;color:var(--text);min-height:100vh;overflow-x:hidden;
+    background:linear-gradient(130deg,#16082a,#3b0d4f,#6a1b57,#2a0d4f,#16082a);background-size:400% 400%;
+    animation:aurora 20s ease infinite;background-attachment:fixed}
+  @keyframes aurora{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  #fx{position:fixed;inset:0;z-index:0;pointer-events:none}
+  #rainbow{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:0;
+    backdrop-filter:hue-rotate(0deg);-webkit-backdrop-filter:hue-rotate(0deg)}
+  #rainbow.on{opacity:1;animation:hue 2.5s linear}
+  @keyframes hue{from{backdrop-filter:hue-rotate(0deg);-webkit-backdrop-filter:hue-rotate(0deg)}
+    to{backdrop-filter:hue-rotate(720deg);-webkit-backdrop-filter:hue-rotate(720deg)}}
+  section{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;padding:70px 18px;text-align:center}
+  h1,h2,.script{font-family:'Dancing Script',cursive}
+  h2{font-size:clamp(2rem,7vw,3.1rem);margin-bottom:20px;color:var(--gold);text-shadow:0 0 18px rgba(255,77,141,.65)}
+  .sub{font-weight:300;opacity:.9;max-width:480px;line-height:1.7}
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s}
+  .reveal.show{opacity:1;transform:none}
+  .shake{animation:shk .6s}
+  @keyframes shk{0%,100%{transform:translate(0)}10%{transform:translate(-14px,6px) rotate(-1deg)}
+    30%{transform:translate(14px,-8px) rotate(1deg)}50%{transform:translate(-12px,8px)}70%{transform:translate(10px,-6px)}90%{transform:translate(-6px,4px)}}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+  @keyframes beat{0%,100%{transform:scale(1)}25%{transform:scale(1.18)}50%{transform:scale(1)}75%{transform:scale(1.12)}}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,77,141,.6)}70%{box-shadow:0 0 0 18px rgba(255,77,141,0)}100%{box-shadow:0 0 0 0 rgba(255,77,141,0)}}
+
+  .btn{background:linear-gradient(135deg,var(--pink),#ff7ab0);color:#fff;border:none;padding:14px 30px;
+    border-radius:50px;font-size:1.02rem;font-family:inherit;font-weight:600;cursor:pointer;
+    box-shadow:0 8px 28px rgba(255,77,141,.45);transition:transform .2s;animation:pulse 2s infinite}
+  .btn:active{transform:scale(.94)}
+  .glass{background:rgba(255,255,255,.08);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.17);
+    border-radius:24px;padding:26px 22px;box-shadow:0 18px 50px rgba(0,0,0,.35);max-width:560px;width:100%}
+
+  /* intro alert */
+  #intro{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 50% 40%,#5a0f2f,#12061f);padding:22px;text-align:center;
+    transition:opacity 1s,visibility 1s,transform 1s}
+  #intro.hide{opacity:0;visibility:hidden;transform:scale(1.3)}
+  .siren{font-size:5.5rem;animation:beat .8s infinite;filter:drop-shadow(0 0 25px #ff2d55)}
+  #intro h1{font-size:clamp(2.1rem,9vw,3.5rem);color:#ff5c7a;margin:6px 0;animation:blinkc 1s infinite}
+  @keyframes blinkc{50%{opacity:.5}}
+  #intro p{margin-bottom:22px;font-weight:300;opacity:.9;line-height:1.6;max-width:420px}
+
+  /* hero */
+  .big{font-size:5rem;animation:beat 1.4s infinite;filter:drop-shadow(0 0 22px var(--pink))}
+  .hero-title{font-size:clamp(2.6rem,11vw,5rem);line-height:1.1;margin:10px 0}
+  .hero-title span{background:linear-gradient(90deg,var(--rose),var(--gold),var(--pink),var(--rose));background-size:300% 100%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 4s linear infinite}
+  @keyframes shimmer{to{background-position:300% 0}}
+  .hint{margin-top:34px;font-size:.9rem;opacity:.7;animation:float 2s infinite}
+
+  /* scanner */
+  .bar{height:20px;background:rgba(255,255,255,.12);border-radius:20px;overflow:hidden;margin:18px 0 8px}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--gold));border-radius:20px}
+  #scanTxt{font-size:.9rem;opacity:.85;min-height:44px;line-height:1.5}
+  .results{list-style:none;text-align:left;margin-top:12px}
+  .results li{padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.18);opacity:0;transform:translateX(-24px);
+    transition:.6s;display:flex;justify-content:space-between;gap:10px}
+  .results li.show{opacity:1;transform:none}
+  .results b{color:var(--green)}
+
+  /* counter */
+  .counter{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+  .tile{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:16px 12px;
+    min-width:76px;animation:float 4s ease-in-out infinite}
+  .tile:nth-child(2){animation-delay:.4s}.tile:nth-child(3){animation-delay:.8s}.tile:nth-child(4){animation-delay:1.2s}
+  .tile b{display:block;font-size:1.9rem;color:var(--gold)}
+  .tile small{font-weight:300;opacity:.8;font-size:.7rem;letter-spacing:1px;text-transform:uppercase}
+
+  /* stars */
+  .stars{font-size:2.6rem;letter-spacing:6px;cursor:pointer;user-select:none}
+  .stars span{display:inline-block;transition:transform .25s,filter .25s;filter:grayscale(1) opacity(.5)}
+  .stars span.on{filter:none;transform:scale(1.12)}
+  #rateTxt{margin-top:14px;min-height:50px;font-weight:300;line-height:1.5}
+
+  /* quiz */
+  .opt{display:block;width:100%;margin:10px 0;padding:14px;border-radius:16px;border:1px solid rgba(255,255,255,.25);
+    background:rgba(255,255,255,.07);color:#fff;font-family:inherit;font-size:.98rem;cursor:pointer;transition:.25s;text-align:left}
+  .opt:active{transform:scale(.97)}
+  .opt.ok{background:rgba(61,255,154,.2);border-color:var(--green)}
+  #qzMsg{min-height:52px;margin-top:10px;line-height:1.5;font-weight:300}
+
+  /* dont press */
+  #dont{background:linear-gradient(135deg,#ff2d2d,#a30000);font-size:1.25rem;padding:20px 34px;
+    box-shadow:0 8px 35px rgba(255,0,0,.55);animation:pulse 1.2s infinite}
+  #dontTxt{margin-top:22px;min-height:60px;line-height:1.6;font-weight:300;max-width:420px}
+
+  /* game */
+  #arena{position:relative;width:100%;max-width:520px;height:340px;border-radius:24px;overflow:hidden;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2);touch-action:manipulation}
+  .catch{position:absolute;font-size:2.4rem;cursor:pointer;user-select:none;animation:up linear forwards}
+  @keyframes up{from{transform:translateY(0)}to{transform:translateY(-420px)}}
+  #gameInfo{margin:14px 0;font-weight:600;font-size:1.05rem}
+  #gameMsg{margin-top:12px;min-height:48px;font-weight:300;line-height:1.5}
+
+  /* certificate */
+  .cert{max-width:520px;width:100%;padding:30px 22px;border-radius:14px;color:#3b1a00;
+    background:linear-gradient(135deg,#fff4d6,#ffe39a,#fff4d6);border:8px double #b8860b;
+    box-shadow:0 20px 60px rgba(0,0,0,.5);transform:rotate(-1.5deg)}
+  .cert h3{font-family:'Dancing Script',cursive;font-size:2.1rem;color:#8a5a00}
+  .cert p{line-height:1.7;margin:10px 0;font-size:.98rem}
+  .cert .name{font-family:'Dancing Script',cursive;font-size:2.6rem;color:#c2185b;margin:6px 0}
+  .cert small{display:block;opacity:.75;margin-top:10px}
+
+  /* final question */
+  .q-btns{display:flex;gap:22px;justify-content:center;align-items:center;margin-top:26px;flex-wrap:wrap;min-height:90px}
+  #yes{transform-origin:center;transition:transform .3s}
+  #no{background:#4a3a5c;box-shadow:none;animation:none;white-space:nowrap}
+  #tries{margin-top:14px;min-height:26px;font-size:.92rem;opacity:.85}
+  #final{display:none}
+  #final h2{font-size:clamp(2.4rem,9vw,4rem)}
+  #final p{max-width:520px;line-height:1.9;font-weight:300;margin:0 auto 12px;white-space:pre-line}
+
+  #toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,120px);z-index:100;background:#fff;color:#2a0d3d;
+    padding:12px 20px;border-radius:30px;font-weight:600;font-size:.95rem;box-shadow:0 10px 30px rgba(0,0,0,.45);
+    transition:transform .4s;max-width:88vw;text-align:center}
+  #toast.on{transform:translate(-50%,0)}
+  footer{position:relative;z-index:1;text-align:center;padding:30px;opacity:.6;font-size:.85rem}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div id="rainbow"></div>
+<div id="toast"></div>
+
+<!-- INTRO -->
+<div id="intro">
+  <div class="siren">🚨</div>
+  <h1>URGENT ALERT!</h1>
+  <p>Taani ji, aapke liye ek <b>top-secret</b> message aaya hai. Kholne se pehle dil thaam lijiye 😈</p>
+  <button class="btn" id="openBtn">Kholo (darna mat 😂)</button>
+</div>
+
+<div id="page">
+
+<!-- HERO -->
+<section>
+  <div class="big">🤪</div>
+  <h1 class="hero-title">Namaste <span>Taani Ji</span>!</h1>
+  <p class="sub">Is page par aapka swagat hai. Yahan sirf masti, pagalpan aur Paglu ki bakwaas milegi 🎉</p>
+  <div class="hint">scroll niche for more pagalpan 👇</div>
+</section>
+
+<!-- SCANNER -->
+<section class="reveal">
+  <h2>Pagalpan Scanner 🔍</h2>
+  <div class="glass">
+    <p class="sub" style="margin:0 auto">Dekhte hain aap mein kitna pagalpan hai.</p>
+    <div class="bar"><i id="barFill"></i></div>
+    <div id="scanTxt">Scan shuru karne ke liye button dabaiye 👇</div>
+    <ul class="results" id="results"></ul>
+    <button class="btn" id="scanBtn" style="margin-top:14px">Scan Karo 🔬</button>
+  </div>
+  <div class="hint">scroll niche for more pagalpan 👇</div>
+</section>
+
+<!-- COUNTER -->
+<section class="reveal">
+  <h2>Paglu Ko Jhelte Hue ⏳</h2>
+  <div class="counter">
+    <div class="tile"><b id="d">0</b><small>Din</small></div>
+    <div class="tile"><b id="h">0</b><small>Ghante</small></div>
+    <div class="tile"><b id="m">0</b><small>Minute</small></div>
+    <div class="tile"><b id="s">0</b><small>Second</small></div>
+  </div>
+  <p class="sub" style="margin-top:20px">24 May 2026, raat 12:30 se aap Paglu ko jhel rahi hain. Salute hai aapko 🫡</p>
+  <div class="hint">scroll niche for more pagalpan 👇</div>
+</section>
+
+<!-- RATING -->
+<section class="reveal">
+  <h2>Paglu Ko Rating Dijiye ⭐</h2>
+  <div class="glass">
+    <div class="stars" id="stars"><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span></div>
+    <div id="rateTxt">Sach sach rating dijiye, hum bura nahi maanenge 🥹</div>
+  </div>
+  <div class="hint">scroll niche for more pagalpan 👇</div>
+</section>
+
+<!-- QUIZ -->
+<section class="reveal">
+  <h2>Mini Quiz 🧠</h2>
+  <div class="glass">
+    <p id="qzQ" style="font-weight:600;font-size:1.1rem;line-height:1.5"></p>
+    <div id="qzOpts"></div>
+    <div id="qzMsg"></div>
+  </div>
+  <div class="hint">scroll niche for more pagalpan 👇</div>
+</section>
+
+<!-- DONT PRESS -->
+<section class="reveal">
+  <h2>Ek Button Hai… 😏</h2>
+  <button class="btn" id="dont">❌ MAT DABANA ❌</button>
+  <div id="dontTxt">Please is button ko mat dabaiyega. Kuch bhi ho sakta hai!</div>
+  <div class="hint">scroll niche for more pagalpan 👇</div>
+</section>
+
+<!-- GAME -->
+<section class="reveal">
+  <h2>Pyaar Pakdo Game 💘</h2>
+  <p class="sub">15 second mein jitne dil pakad sakti hain pakdiye. Ye saare dil Paglu ke hain 😎</p>
+  <div id="gameInfo">Score: <span id="score">0</span> &nbsp;|&nbsp; Time: <span id="time">15</span>s</div>
+  <div id="arena"></div>
+  <div id="gameMsg"></div>
+  <button class="btn" id="gameBtn" style="margin-top:12px">Game Shuru Karo 🎮</button>
+  <div class="hint">scroll niche for more pagalpan 👇</div>
+</section>
+
+<!-- CERTIFICATE -->
+<section class="reveal">
+  <h2>Ek Zaroori Certificate 🏆</h2>
+  <div class="cert">
+    <h3>★ Official Certificate ★</h3>
+    <p>Ye praman diya jaata hai ki</p>
+    <div class="name">Taani Ji</div>
+    <p>ek number ki <b>PAGLI</b> hain 🤪, bahut cute hain 🥰, aur Paglu ki favourite insaan hain 💖</p>
+    <p>Is certificate ki koi expiry date nahi hai, aur appeal bhi nahi ho sakti 😌</p>
+    <small id="certDate"></small>
+    <small>Dastakhat: <b>Paglu</b> (Chief Pagal Officer)</small>
+  </div>
+  <div class="hint">scroll niche for more pagalpan 👇</div>
+</section>
+
+<!-- FINAL QUESTION -->
+<section id="qSec">
+  <div id="ask" class="reveal">
+    <h2>Aakhri Sawaal… 🥺</h2>
+    <p class="sub" style="margin:0 auto;font-size:1.15rem">Kya aap hamesha meri girlfriend (aur mere dimaag ki dahi) banke rahengi?</p>
+    <div class="q-btns">
+      <button class="btn" id="yes">Haan, Pakka! 💖</button>
+      <button class="btn" id="no">Nahi 😏</button>
+    </div>
+    <div id="tries"></div>
+  </div>
+  <div id="final">
+    <div class="big">🥹💞</div>
+    <h2>Yaaay! I Love You, Taani! 🎉</h2>
+    <p>Pata tha mujhe, aap mana kar hi nahi sakti thi 😌
+Ab screenshot lekar Paglu ko bhejiye aur likhiye:
+"Haan Paglu, main hamesha tumhari hu" 📸💕</p>
+    <p class="script" style="font-size:2rem;color:var(--gold)">— Aapka (thoda pagal) Paglu</p>
+  </div>
+</section>
+
+<footer>Made with ❤️ (aur bahut saari bakwaas) by Paglu</footer>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const START="2026-05-24T00:30:00";
+
+/* ---------- toast ---------- */
+let tt;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2600)}
+
+/* ---------- reveal ---------- */
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add("show")}),{threshold:.2});
+document.querySelectorAll(".reveal").forEach(e=>io.observe(e));
+
+/* ---------- intro ---------- */
+$("openBtn").onclick=()=>{$("intro").classList.add("hide");burst(innerWidth/2,innerHeight/2,60);toast("Welcome Taani ji! 🎉")};
+
+/* ---------- counter ---------- */
+function tick(){const diff=Math.max(0,Date.now()-new Date(START).getTime())/1000;
+  $("d").textContent=Math.floor(diff/86400);$("h").textContent=Math.floor(diff%86400/3600);
+  $("m").textContent=Math.floor(diff%3600/60);$("s").textContent=Math.floor(diff%60)}
+tick();setInterval(tick,1000);
+
+/* ---------- scanner ---------- */
+let scanning=false;
+$("scanBtn").onclick=()=>{
+  if(scanning)return;scanning=true;
+  const fill=$("barFill"),txt=$("scanTxt"),res=$("results");res.innerHTML="";fill.style.width="0";
+  txt.textContent="Scan ho raha hai… 🔍";
+  let p=0;
+  const iv=setInterval(()=>{
+    p+=1.5;fill.style.width=p+"%";
+    if(p>=99){clearInterval(iv);fill.style.width="99%";
+      txt.textContent="Ruko ruko… aapka pagalpan itna zyada hai ki system hang ho gaya 😂";
+      setTimeout(()=>{txt.textContent="Theek hai, force restart kar rahe hain… 🔧";
+        setTimeout(()=>{fill.style.width="100%";txt.textContent="Scan complete! Rizalt ye rahe 👇";
+          const items=[["Pagalpan","1000% 🤪"],["Cuteness","Overload ⚠️"],["Gussa","Sirf Paglu pe 😤"],["Khaane ki bhookh","Hamesha full 🍕"],["Paglu ke liye pyaar","Infinity ♾️"]];
+          items.forEach(([k,v],i)=>{const li=document.createElement("li");li.innerHTML=`<span>${k}</span><b>${v}</b>`;res.appendChild(li);
+            setTimeout(()=>li.classList.add("show"),300*i)});
+          burst(innerWidth/2,innerHeight/2,25);scanning=false;$("scanBtn").textContent="Dobara Scan Karo 🔁";
+        },1800)},1800)}
+  },45);
+};
+
+/* ---------- rating (always 5) ---------- */
+const stars=[...document.querySelectorAll("#stars span")];
+const rateMsgs={1:"Sirf 1 star?! 😤 Rating system ne aapka vote reject kar diya.",
+ 2:"2 star? Paglu ro padega 😭 System ne ise 5 kar diya.",3:"3 star? Arre thoda aur socho 😏 System ne 5 kar diya.",
+ 4:"4 star? Bas itna sa kam kyun? 🥺 System ne 5 kar diya.",5:"5 star! Sahi pehchana aapne 😎 Paglu ko aur ghamand ho gaya!"};
+stars.forEach((s,i)=>s.onclick=()=>{
+  const n=i+1;stars.forEach((x,k)=>x.classList.toggle("on",k<n));$("rateTxt").textContent="Rating de rahe hain… ⏳";
+  setTimeout(()=>{stars.forEach((x,k)=>setTimeout(()=>x.classList.add("on"),k*120));$("rateTxt").textContent=rateMsgs[n];
+    if(n<5)toast("Rating system: 'Nahi chalega!' 😂");else burst(innerWidth/2,innerHeight/2,40)},700);
+});
+
+/* ---------- quiz ---------- */
+const quiz=[
+ {q:"Paglu kitna handsome hai?",o:["Bahut handsome","Shahrukh bhi sharma jaye","Aankhein chaundhiya gayi","Sabse zyada handsome"]},
+ {q:"Aap Paglu ko kitna pyaar karti hain?",o:["Bahut","Bahut zyada","Itna ki gin nahi sakti","Paglu ke bina neend nahi aati"]},
+ {q:"Paglu ki sabse acchi aadat kya hai?",o:["Aapko hasana","Aapki baatein sunna","Aapko tang karna 😂","Sab kuch!"]}
+];
+let qi=0;
+function loadQ(){$("qzQ").textContent=quiz[qi].q;$("qzMsg").textContent="";
+  const box=$("qzOpts");box.innerHTML="";
+  quiz[qi].o.forEach(t=>{const b=document.createElement("button");b.className="opt";b.textContent=t;
+    b.onclick=()=>{b.classList.add("ok");
+      $("qzMsg").textContent=["Sahi jawab ✅ Sabhi options sahi hain, kyunki sach yahi hai 😌","Correct! ✅ Paglu ne aise hi setting ki thi 😎","Bilkul sahi ✅ Aapko 100 marks 🏆"][qi%3];
+      burst(innerWidth/2,innerHeight/2,14);
+      setTimeout(()=>{if(qi<quiz.length-1){qi++;loadQ()}else{$("qzQ").textContent="Quiz khatam! Aap topper hain 🎓";box.innerHTML="";$("qzMsg").textContent="Result: 100/100. Inaam mein Paglu ki ek jhappi 🤗"}},1700)};
+    box.appendChild(b)});}
+loadQ();
+
+/* ---------- don't press chaos ---------- */
+let chaos=0;
+const chaosMsgs=[
+ "Maana kiya tha na! 😤 Ab dekhiye kya hota hai…",
+ "Phir se dabaya?! Ab emoji baarish hogi 🌧️",
+ "Ruko! Ab sab kuch rangeen ho gaya 🌈",
+ "Aap manogi nahi na 😭 Ab mera dil toot gaya 💔",
+ "Theek hai theek hai, aap jeet gayi 🏆 Ab sab normal!"];
+$("dont").onclick=()=>{
+  const lvl=chaos%5;chaos++;$("dontTxt").textContent=chaosMsgs[lvl];
+  const pg=$("page");
+  if(lvl===0){pg.classList.remove("shake");void pg.offsetWidth;pg.classList.add("shake");burst(innerWidth/2,innerHeight/2,20);navigator.vibrate&&navigator.vibrate(200)}
+  if(lvl===1){rain(["😂","🤪","🍕","🍫","💖","🐒","🦄"],60)}
+  if(lvl===2){const r=$("rainbow");r.classList.remove("on");void r.offsetWidth;r.classList.add("on");rain(["🌈","✨","💫"],40)}
+  if(lvl===3){pg.classList.remove("shake");void pg.offsetWidth;pg.classList.add("shake");rain(["💔","😭","😢"],50);toast("Paglu ka dil toot gaya 💔")}
+  if(lvl===4){burst(innerWidth/2,innerHeight/2,80);rain(["🏆","🎉","🥳"],50);$("dont").textContent="✅ Chalo Ab Dabao 😎"}
+};
+
+/* ---------- catch game ---------- */
+let score=0,timeLeft=15,running=false,spawnIv,timerIv;
+$("gameBtn").onclick=()=>{
+  if(running)return;running=true;score=0;timeLeft=15;$("score").textContent=0;$("time").textContent=15;$("gameMsg").textContent="";
+  $("gameBtn").textContent="Khel chalu hai… 🎮";$("arena").innerHTML="";
+  spawnIv=setInterval(()=>{
+    const h=document.createElement("div");h.className="catch";
+    h.textContent=["💖","💗","💘","💝","💕"][Math.floor(Math.random()*5)];
+    h.style.left=Math.random()*(arena.clientWidth-50)+"px";h.style.top=(arena.clientHeight-10)+"px";
+    h.style.animationDuration=(2.2+Math.random()*1.6)+"s";
+    const grab=e=>{e.preventDefault();if(!running)return;score++;$("score").textContent=score;
+      const r=h.getBoundingClientRect();burst(r.left+20,r.top+20,5);h.remove()};
+    h.addEventListener("pointerdown",grab);h.addEventListener("animationend",()=>h.remove());
+    $("arena").appendChild(h);
+  },430);
+  timerIv=setInterval(()=>{timeLeft--;$("time").textContent=timeLeft;if(timeLeft<=0)endGame()},1000);
+};
+function endGame(){
+  running=false;clearInterval(spawnIv);clearInterval(timerIv);$("arena").innerHTML="";
+  $("gameBtn").textContent="Phir Se Khelo 🔁";
+  const m=score<8?`Sirf ${score} dil? 😂 Paglu ke liye thoda aur dil se pakadiye!`
+   :score<15?`${score} dil pakde! Theek-thaak, par Paglu ko aur chahiye 😏`
+   :`${score} dil! Wah! Aap toh pro catcher nikli 🏆 Paglu ka poora dil aapke paas hai 💖`;
+  $("gameMsg").textContent=m;burst(innerWidth/2,innerHeight/2,30);
+}
+const arena=$("arena");
+
+/* ---------- certificate date ---------- */
+$("certDate").textContent="Date: "+new Date().toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"});
+
+/* ---------- final question ---------- */
+let tries=0;const no=$("no"),yes=$("yes");
+const noTxt=["Nahi 😏","Pakad ke dikhao 😜","Arre nahi!","Miss ho gaya 😂","Haan bol do na 🥺","Itna mat bhaagiye 😭","Chhodiye na 😩","Aap thak jayengi 😅","Haan kar dijiye 🙏"];
+const triesTxt=["","Koshish karte rahiye 😂","Ye button aapke bas ki baat nahi 😎","Yes ka size dekhiye, wo badh raha hai 👀","Paglu ne No button pe jadoo kiya hai 🪄","Ab toh mann hi lijiye 😭","Aapki mehnat bekaar ja rahi hai 🤣"];
+function dodge(e){
+  if(e&&e.preventDefault)e.preventDefault();
+  tries++;
+  $("tries").textContent=`Aapne 'No' dabane ki koshish ki: ${tries} baar 😂  ${triesTxt[Math.min(tries,triesTxt.length-1)]}`;
+  yes.style.transform=`scale(${Math.min(1+tries*.16,2.2)})`;
+  if(tries>=8){no.textContent="Haan 😭";no.style.background="linear-gradient(135deg,var(--pink),#ff7ab0)";
+    no.onclick=()=>yes.click();no.removeEventListener("mouseover",dodge);no.removeEventListener("touchstart",dodge);
+    no.removeEventListener("click",dodge);toast("Ab 'No' bhi 'Haan' ban gaya 😂");return}
+  no.textContent=noTxt[Math.min(tries,noTxt.length-2)];
+  const w=no.offsetWidth,h=no.offsetHeight,pad=14;
+  no.style.position="fixed";no.style.zIndex=70;
+  no.style.left=(pad+Math.random()*(innerWidth-w-pad*2))+"px";
+  no.style.top=(pad+Math.random()*(innerHeight-h-pad*2))+"px";
+  no.style.transform=`rotate(${(Math.random()-.5)*50}deg) scale(${Math.max(.55,1-tries*.05)})`;
+}
+no.addEventListener("mouseover",dodge);
+no.addEventListener("touchstart",dodge,{passive:false});
+no.addEventListener("click",dodge);
+
+yes.onclick=()=>{
+  $("ask").style.display="none";no.style.display="none";$("final").style.display="block";
+  for(let i=0;i<10;i++)setTimeout(()=>burst(Math.random()*innerWidth,Math.random()*innerHeight*.7,55),i*300);
+  rain(["💖","🥳","🎉","💕","🌹","🤪"],90);
+  const r=$("rainbow");r.classList.add("on");
+};
+
+/* ================= canvas FX ================= */
+const cv=$("fx"),ctx=cv.getContext("2d");
+function resize(){cv.width=innerWidth;cv.height=innerHeight}resize();addEventListener("resize",resize);
+const em=["💖","💗","💕","💘","✨","🌸"];
+const parts=[],trail=[],shoot=[];
+const bgStars=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.6+.3,p:Math.random()*6}));
+function spawn(){parts.push({x:Math.random()*cv.width,y:cv.height+20,s:12+Math.random()*22,vy:.5+Math.random()*1.2,
+  vx:(Math.random()-.5)*.6,a:.25+Math.random()*.5,e:em[Math.floor(Math.random()*em.length)],life:1,type:"float"})}
+function burst(x,y,n){for(let i=0;i<n;i++){const a=Math.random()*6.283,sp=2+Math.random()*5;
+  parts.push({x,y,s:14+Math.random()*20,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,a:1,e:em[Math.floor(Math.random()*em.length)],life:1,type:"burst"})}}
+function rain(list,n){for(let i=0;i<n;i++)setTimeout(()=>parts.push({x:Math.random()*cv.width,y:-30,s:20+Math.random()*26,
+  vx:(Math.random()-.5)*1.5,vy:3+Math.random()*4,a:1,e:list[Math.floor(Math.random()*list.length)],life:1,type:"fall"}),i*55)}
+function addTrail(x,y){trail.push({x,y,l:1,s:8+Math.random()*10,e:Math.random()<.5?"✨":"💕"})}
+addEventListener("pointermove",e=>addTrail(e.clientX,e.clientY));
+addEventListener("touchmove",e=>{const t=e.touches[0];addTrail(t.clientX,t.clientY)},{passive:true});
+addEventListener("click",e=>{if(e.target.closest&&!e.target.closest("button,.catch"))burst(e.clientX,e.clientY,8)});
+let t=0;
+(function loop(){
+  t+=.02;ctx.clearRect(0,0,cv.width,cv.height);
+  bgStars.forEach(s=>{ctx.globalAlpha=.25+.55*Math.abs(Math.sin(t+s.p));ctx.fillStyle="#fff";
+    ctx.beginPath();ctx.arc(s.x*cv.width,s.y*cv.height,s.r,0,6.3);ctx.fill()});
+  if(Math.random()<.004)shoot.push({x:Math.random()*cv.width*.8+cv.width*.2,y:Math.random()*cv.height*.4,vx:-7-Math.random()*4,vy:3+Math.random()*2,l:1});
+  for(let i=shoot.length-1;i>=0;i--){const s=shoot[i];s.x+=s.vx;s.y+=s.vy;s.l-=.016;
+    const g=ctx.createLinearGradient(s.x,s.y,s.x-s.vx*7,s.y-s.vy*7);
+    g.addColorStop(0,"rgba(255,255,255,"+Math.max(0,s.l)+")");g.addColorStop(1,"rgba(255,143,183,0)");
+    ctx.globalAlpha=1;ctx.strokeStyle=g;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(s.x,s.y);ctx.lineTo(s.x-s.vx*7,s.y-s.vy*7);ctx.stroke();
+    if(s.l<=0)shoot.splice(i,1)}
+  if(Math.random()<.1)spawn();
+  for(let i=parts.length-1;i>=0;i--){const p=parts[i];
+    if(p.type==="burst"){p.x+=p.vx;p.y+=p.vy;p.vy+=.08;p.life-=.012;p.a=Math.max(0,p.life)}
+    else if(p.type==="fall"){p.x+=p.vx;p.y+=p.vy}
+    else{p.x+=p.vx+Math.sin(t*2+p.s)*.3;p.y-=p.vy}
+    ctx.globalAlpha=p.a;ctx.font=p.s+"px serif";ctx.fillText(p.e,p.x,p.y);
+    if(p.y<-60||p.y>cv.height+60||p.life<=0)parts.splice(i,1)}
+  for(let i=trail.length-1;i>=0;i--){const p=trail[i];p.l-=.03;p.y-=.6;
+    ctx.globalAlpha=Math.max(0,p.l);ctx.font=p.s+"px serif";ctx.fillText(p.e,p.x,p.y);if(p.l<=0)trail.splice(i,1)}
+  ctx.globalAlpha=1;requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
